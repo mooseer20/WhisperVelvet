@@ -1,4 +1,8 @@
-"""Daemon chat API bridging a hosted/local model to Velvet Whispers MCP tools."""
+"""Daemon chat API-n kapum e ampayjn kam 
+texakan modelnery Velvet Whispers MCP
+ gorciqnerjn kapelu hamar."""
+
+
 
 import json
 import logging

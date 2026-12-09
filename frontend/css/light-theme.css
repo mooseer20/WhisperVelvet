@@ -1,0 +1,54 @@
+/* Warm light theme for the home, sign-in, and sign-up pages. */
+body.login-body {
+  color: #30272a;
+  background: #f7f3ef;
+}
+.login-body .background-image { opacity: .12; filter: brightness(1.2) blur(2px); }
+.login-body .background-overlay { background: rgba(250,247,244,.78); }
+.login-header .logo-text { color: #79364b; text-shadow: none; }
+.login-form {
+  background: rgba(255,253,251,.96);
+  border: 1px solid #e5d9d6;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(62,37,45,.12);
+}
+.login-form h2 { color: #49313b; }
+.input-group input {
+  background: #fff;
+  border: 1px solid #d9ccca;
+  color: #30272a;
+}
+.input-group input:focus { background: #fff; box-shadow: 0 0 0 2px rgba(121,54,75,.18); }
+.input-group input::placeholder, .form-help { color: #766a6e; }
+.remember-me input[type="checkbox"] { background: #fff; border-color: #bcaeb1; }
+.signup-link, .login-footer { color: #71666a; }
+.signup-link a, .need-help, .footer-link { color: #79364b; }
+.sign-in-button { background: #79364b; }
+.sign-in-button:hover { background: #642a3d; }
+
+/* Main catalog page */
+body { background-color: #f7f4f0; color: #30272a; }
+.top-nav { background: rgba(255,253,251,.96); border-bottom-color: #e4d8d4; box-shadow: 0 3px 16px rgba(54,33,38,.07); }
+.nav-left a { color: #51464a; }
+.nav-left .logo { color: #8a3b50; text-shadow: none; }
+.nav-left a:hover { color: #8a3b50; }
+.nav-right i { color: #8a3b50; }
+#search-overlay { background: rgba(255,253,251,.98) !important; }
+#search-input { color: #30272a !important; }
+.vwd-book-card, .vwd-poster-info, .vwd-synopsis-block, .vwd-side-box, .vwd-stat,
+.vwd-review-card, .vwd-comment-card, .vwd-panel, .movie-card, .series-card {
+  background-color: #fffdfb !important;
+  color: #30272a !important;
+  border-color: #e5d9d6 !important;
+  box-shadow: 0 8px 26px rgba(54,33,38,.07);
+}
+.vwd-poster-info h1, .vwd-poster-info h2, .vwd-synopsis-block h2,
+.vwd-side-box h2, .vwd-side-box h3 { color: #49313b !important; }
+.vwd-btn-outline { color: #6a3949 !important; border-color: #b996a0 !important; }
+.vwd-btn-outline:hover { background: #f6edf0 !important; }
+.vwd-genre { background: #f6e9ec !important; border-color: #e7cbd2 !important; color: #78384c !important; }
+.fav-btn { background: #f6e9ec !important; color: #78384c !important; }
+@media (max-width: 600px) {
+  .login-form { padding: 38px 26px 30px; }
+  .login-header { left: 20px; }
+}

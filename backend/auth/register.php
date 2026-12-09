@@ -32,6 +32,7 @@ if (!preg_match('/^[a-zA-Z0-9_]+$/', $username)) {
 
 try {
     $pdo = db();
+    ensure_users_table($pdo);
 
     $checkEmail = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
     $checkEmail->execute(['email' => $email]);

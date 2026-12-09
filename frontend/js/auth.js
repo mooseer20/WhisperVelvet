@@ -1,4 +1,4 @@
-import { loginUser, registerUser } from './api-client.js';
+import { loginUser, registerUser } from './api-client.js?v=20261209-signup-fix';
 
 const USER_KEY = 'vw_user';
 

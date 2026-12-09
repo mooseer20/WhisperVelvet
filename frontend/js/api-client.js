@@ -1,4 +1,4 @@
-import { apiUrl } from './config.js';
+import { apiUrl } from './config.js?v=20261209-signup-fix';
 
 async function request(path, options = {}) {
   const res = await fetch(apiUrl(path), {
@@ -7,7 +7,7 @@ async function request(path, options = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw new Error(data.error || data.detail || `Request failed (${res.status})`);
   }
   return data;
 }
