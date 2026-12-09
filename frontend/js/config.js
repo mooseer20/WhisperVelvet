@@ -17,6 +17,6 @@ export function apiUrl(path) {
   return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
 }
 function detectApiBase() {
-  // Hardcoding the bridge directly to your PHP server for local testing
-  return 'http://localhost:8000/backend';
+  // Port 8000 is the chatbot API; serve the PHP backend separately.
+  return 'http://127.0.0.1:8002/backend';
 }

@@ -1,4 +1,4 @@
-"""Read-only MCP tools backed by Velvet Whispers' PostgreSQL catalog."""
+"""Miajn kardacox MCP gordziq vor@ ogtvum e databazajic -PostgreSQl"""
 
 import os
 from pathlib import Path

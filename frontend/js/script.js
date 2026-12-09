@@ -2,9 +2,36 @@ function generateUniqueId() {
     return '_' + Math.random().toString(36).substr(2, 9);
 }
 
+const DEFAULT_PROFILE_AVATAR = 'assets/images/defav.jpeg';
+
+function normalizeAvatarPath(path) {
+    const value = typeof path === 'string' ? path.trim() : '';
+    if (!value) return DEFAULT_PROFILE_AVATAR;
+
+    // Keep uploaded/data-backed avatars intact; normalize catalog paths after
+    // the images directory moved under frontend/assets/images.
+    if (/^(data:|blob:)/i.test(value)) return value;
+
+    const cleanPath = value.replace(/\\/g, '/').split(/[?#]/, 1)[0];
+    const filename = cleanPath.split('/').filter(Boolean).pop();
+    return filename ? `assets/images/${filename}` : DEFAULT_PROFILE_AVATAR;
+}
+
 function getProfiles() {
     const profilesJSON = localStorage.getItem('userProfiles');
-    return profilesJSON ? JSON.parse(profilesJSON) : [];
+    if (!profilesJSON) return [];
+
+    try {
+        const profiles = JSON.parse(profilesJSON);
+        if (!Array.isArray(profiles)) return [];
+        return profiles.map(profile => ({
+            ...profile,
+            avatarPath: normalizeAvatarPath(profile.avatarPath)
+        }));
+    } catch (error) {
+        console.error('Could not read saved profiles:', error);
+        return [];
+    }
 }
 
 function saveProfiles(profiles) {
@@ -58,12 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     let selectedAvatar = {
-        path: 'assets/images/defav.jpeg',
+        path: DEFAULT_PROFILE_AVATAR,
         name: 'Default Avatar'
     };
 
     if (currentAvatarImg) {
-        selectedAvatar.path = currentAvatarImg.src.split('/').pop();
+        selectedAvatar.path = normalizeAvatarPath(currentAvatarImg.getAttribute('src'));
         selectedAvatar.name = currentAvatarImg.alt;
     }
 
@@ -71,10 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const profiles = getProfiles();
         const profileToEdit = profiles.find(p => p.id === editingProfileId);
         if (profileToEdit) {
-            currentAvatarImg.src = profileToEdit.avatarPath;
+            currentAvatarImg.src = normalizeAvatarPath(profileToEdit.avatarPath);
             currentAvatarImg.alt = profileToEdit.avatarName;
             profileNameInput.value = profileToEdit.profileName;
-            selectedAvatar.path = profileToEdit.avatarPath;
+            selectedAvatar.path = normalizeAvatarPath(profileToEdit.avatarPath);
             selectedAvatar.name = profileToEdit.avatarName;
             document.querySelector('.page-title').textContent = 'EDIT PROFILE';
         } else {
@@ -143,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!avatarGrid || !currentAvatarImg) return;
         const avatarItems = avatarGrid.querySelectorAll('.avatar-item');
         avatarItems.forEach(item => {
-            if (item.dataset.avatarPath === currentAvatarImg.src.split('/').pop()) {
+            if (normalizeAvatarPath(item.dataset.avatarPath) === normalizeAvatarPath(currentAvatarImg.getAttribute('src'))) {
                 item.classList.add('selected');
             } else {
                 item.classList.remove('selected');

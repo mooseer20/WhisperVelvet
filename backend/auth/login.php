@@ -22,6 +22,7 @@ if ($email === '' || $password === '') {
 
 try {
     $pdo = db();
+    ensure_users_table($pdo);
     $stmt = $pdo->prepare(
         'SELECT id, email, username, password_hash FROM users WHERE email = :email LIMIT 1'
     );
