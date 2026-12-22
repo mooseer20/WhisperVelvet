@@ -16,7 +16,7 @@ function db(): PDO
     $port = env('DB_PORT', '5432');
     $name = env('DB_NAME', 'vampires');
     $user = env('DB_USER', 'postgres');
-    $pass = env('DB_PASS', 'SIGMABOY555');
+    $pass = env('DB_PASS', '');
 
     $dsn = "pgsql:host={$host};port={$port};dbname={$name}";
 

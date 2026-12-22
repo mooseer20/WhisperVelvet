@@ -1,16 +1,19 @@
 <?php
-/**
- * Load environment from docs/.env (copy from env.example).
- */
+/** Read process environment first, then local .env files as a fallback. */
 
 declare(strict_types=1);
 
 function env(string $key, ?string $default = null): ?string
 {
-    static $loaded = false;
-    static $vars = [];
+    $processValue = getenv($key);
+    if ($processValue !== false) {
+        return $processValue;
+    }
 
-    if (!$loaded) {
+    static $vars = null;
+
+    if ($vars === null) {
+        $vars = [];
         $paths = [
             dirname(__DIR__, 2) . '/docs/.env',
             dirname(__DIR__, 2) . '/.env',
@@ -29,7 +32,6 @@ function env(string $key, ?string $default = null): ?string
             }
             break;
         }
-        $loaded = true;
     }
 
     return $vars[$key] ?? $default;

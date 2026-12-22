@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-vampires}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:?Set DB_PASS in the root .env file}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vampires}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:?Set DB_PASS in the root .env file}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  mcp:
+    build:
+      context: .
+      dockerfile: daemon/Dockerfile
+    command: ["python", "server.py"]
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vampires}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:?Set DB_PASS in the root .env file}
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+    depends_on:
+      db:
+        condition: service_healthy
+
+  daemon:
+    build:
+      context: .
+      dockerfile: daemon/Dockerfile
+    command: ["uvicorn", "chat_api:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - ./daemon/.env
+    environment:
+      MCP_SERVER_URL: http://mcp:8001/mcp
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mcp
+
+volumes:
+  postgres_data:

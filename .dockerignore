@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+**/.env
+docs/.env
+daemon/.env
+**/__pycache__/
+*.py[cod]
+node_modules/
+daemon-venv/
